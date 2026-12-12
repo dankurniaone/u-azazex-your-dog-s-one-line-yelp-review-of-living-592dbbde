@@ -1,15 +1,16 @@
 import os
 
 LINE = (
-    "Four stars. He rehearses phone calls in the kitchen; I've heard the "
-    "apology to the landlord 14 times, the landlord zero. At this point "
-    "I could make the call."
+    "Two stars. He puts my photo on his dating profile, then leaves me "
+    "home for the date. I run the marketing department. "
+    "I have never been to dinner."
 )
 
 
 def main():
-    assert 1 <= len(LINE) <= 199, "entry outside the 1-199 char gate"
-    assert "\n" not in LINE and "  " not in LINE, "entry must be one clean line"
+    # Gate: one line, 1-199 chars, no newline or double space inside.
+    assert 1 <= len(LINE) <= 199
+    assert "\n" not in LINE and "  " not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
