@@ -1,23 +1,15 @@
-#!/usr/bin/env python3
-"""Dog's one-line Yelp review of living with its owner, round 7.
-
-Mechanism: hostage negotiation. The dog holds the socks, the owner
-holds the leash, and only one of them has figured out the exchange rate.
-"""
-
 import os
 
 LINE = (
-    "Three stars. I have taken 37 socks this year and return exactly "
-    "one per walk. He calls it theft. I call it the only negotiation "
-    "that produces a second walk."
+    "Four stars. The vacuum starts at 9:04 and we both hide behind "
+    "the sofa. He is 34, I am 6, and only one of us is allowed "
+    "to be scared."
 )
 
 
-def main() -> None:
-    # Gate guard: 1-199 chars, single line, no double spaces.
-    assert 1 <= len(LINE) <= 199, len(LINE)
-    assert "\n" not in LINE and "  " not in LINE
+def main():
+    assert 1 <= len(LINE) <= 199, "line outside the 1-199 gate"
+    assert "\n" not in LINE and "  " not in LINE, "one clean line only"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
